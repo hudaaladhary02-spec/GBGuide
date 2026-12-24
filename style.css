@@ -1,0 +1,317 @@
+/* ==================================
+   GENERAL SETTINGS
+   ================================== */
+
+/* The universal selector applies these settings to all HTML elements */
+* {
+    margin: 0;          /* Removes default outer spacing */
+    padding: 0;         /* Removes default inner spacing */
+    box-sizing: border-box; /* Includes padding and border in element width */
+}
+
+/* Styles the entire website body */
+body {
+    background-color: #f5f6fb; /* Sets the page background color */
+    font-family: Arial, sans-serif; /* Sets the text font */
+    color: #20243a; /* Sets the default text color */
+}
+
+
+/* ==================================
+   SIDEBAR
+   ================================== */
+
+/* Styles the sidebar container */
+.sidebar {
+    width: 240px; /* Sets sidebar width */
+    height: 100%; /* Makes sidebar height equal to screen height */
+    background-color: #24233d; /* Sets dark purple background */
+    position: fixed; /* Keeps sidebar in the same position while scrolling */
+    top: 0;  /* Places sidebar at the top */
+    left: 0; /* Places sidebar at the left */
+    padding: 25px; /* Adds inner spacing */
+    color: white; /* Sets default sidebar text color */
+}
+
+/* Styles the GPGuide website name */
+.sidebar h2 {
+    margin-bottom: 35px; /* Adds space below the website name */
+}
+
+/* Styles all navigation links */
+.sidebar nav a {
+    display: block; /* Places each link on a separate line */
+    color: #d5d3e6; /* Sets link text color */
+    text-decoration: none; /* Removes underline from links */
+    padding: 14px 10px; /* Adds space inside each link */
+    margin-bottom: 8px; /* Adds space between links */
+    border-radius: 8px; /* Makes link corners rounded */
+}
+
+/* Changes link appearance when the mouse hovers over it */
+.sidebar nav a:hover {
+    background-color: #393752; /* Changes link background */
+    color: white; /* Changes link text to white */
+}
+
+
+/* ==================================
+   MAIN CONTENT
+   ================================== */
+
+/* Styles the main dashboard area */
+.main {
+    margin-left: 240px; /* Creates space for the fixed sidebar */
+    padding: 30px; /* Adds space around dashboard content */
+}
+
+/* Styles the page header */
+header {
+    margin-bottom: 25px; /* Adds space below the header */
+}
+
+/* Styles the main page title */
+header h1 {
+    margin-bottom: 8px; /* Adds space below the title */
+}
+
+
+/* ==================================
+   WELCOME SECTION
+   ================================== */
+
+/* Styles the welcome banner */
+.welcome {
+    background-color: #6558c9; /* Sets purple background */
+    color: white; /* Makes text white */
+    padding: 30px; /* Adds inner spacing */
+    border-radius: 15px; /* Rounds the banner corners */
+    margin-bottom: 25px; /* Adds space below the banner */
+}
+
+/* Styles the welcome heading */
+.welcome h2 {
+    margin-bottom: 10px; /* Adds space below the heading */
+}
+
+
+/* ==================================
+   STATISTICS CARDS
+   ================================== */
+
+/* Arranges the three cards horizontally */
+.cards {
+    display: flex; /* Places cards next to each other */
+    gap: 20px; /* Adds space between cards */
+}
+
+/* Styles each individual statistics card */
+.card {
+    background-color: white; /* Sets card background to white */
+    padding: 25px; /* Adds inner spacing */
+    border-radius: 12px; /* Rounds card corners */
+    flex: 1; /* Gives all cards equal available width */
+}
+
+/* Styles the card headings */
+.card h3 {
+    color: #747b91; /* Sets heading text color */
+    font-size: 15px; /* Sets heading font size */
+    margin-bottom: 15px; /* Adds space below heading */
+}
+
+/* Styles the statistics numbers */
+.card .number {
+    font-size: 30px; /* Makes numbers larger */
+    color: #6558c9; /* Sets numbers to purple */
+}
+
+/* Shows which page is open */
+.sidebar nav a.active {
+    background-color: #6558c9;
+    color: white;
+}
+
+/* Breaks very long project names so they stay on screen */
+.welcome { overflow-wrap: anywhere; }
+
+/* White boxes group related content */
+.box {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    max-width: 650px;
+}
+
+/* Keeps list items inside their box and easy to read */
+.box ul {
+    margin: 12px 0 0 20px;
+    line-height: 1.8;
+}
+
+/* Puts each label above its field */
+label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* Makes all fields the same size */
+input:not([type="checkbox"]), select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #bbb;
+    border-radius: 7px;
+    font: inherit;
+}
+
+/* One button style so actions are easy to spot */
+.button, .logout-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    background-color: #6558c9;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+/* White button that stands out on the purple banner */
+.welcome .button.light {
+    background-color: white;
+    color: #6558c9;
+    margin-top: 15px;
+}
+
+/* Separates logout from the page links */
+.logout-btn {
+    margin-top: 20px;
+    background-color: #393752;
+}
+
+/* Red for errors, green for success */
+.message { margin-bottom: 12px; color: #b3261e; }
+.message.success { color: #1b6e34; }
+
+/* Draws attention to where the recommendations come from */
+.notice {
+    border-left: 5px solid #6558c9;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+}
+
+/* Wide progress bar is easier to read */
+progress { width: 100%; height: 20px; }
+
+/* Gives each checklist line enough space to click */
+.check-item { padding: 8px 0; }
+
+/* Covers the page so it cannot be used before login */
+.login-popup {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background-color: #24233d;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Keeps the login box narrow */
+.login-box { width: 100%; max-width: 350px; }
+.login-box p { margin: 8px 0 20px; }
+
+/* On phones, the menu moves to the top and cards stack */
+@media (max-width: 700px) {
+    .sidebar { position: static; width: 100%; height: auto; }
+    .main { margin-left: 0; padding: 20px; }
+    .cards { flex-direction: column; }
+    /* Links sit side by side so the page content shows sooner */
+    .sidebar { padding: 15px; }
+    .sidebar h2 { margin-bottom: 10px; }
+    .sidebar nav { display: flex; flex-wrap: wrap; gap: 5px; }
+    .sidebar nav a { margin-bottom: 0; padding: 10px; }
+    .logout-btn { margin-top: 10px; }
+}
+
+/* Makes the website name the first thing seen on the login box */
+.login-box .brand {
+    text-align: center;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e8e5ff;
+}
+
+/* Large purple name that is easy to read */
+.login-box .brand h2 { font-size: 34px; }
+
+/* Keeps the subtitle close to the name */
+.login-box .brand p { margin: 4px 0 0; }
+
+/* A plus sign helps users spot where to add a project */
+.sidebar nav a[href="my-project.html"]::before { content: "+ "; }
+
+/* Purple bar that matches the sidebar, used before login */
+.top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 18px;
+    background-color: #24233d;
+}
+
+.top-nav a { color: white; text-decoration: none; }
+
+/* Centres the Home page text so it is read first */
+.home {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+/* Large website name */
+.home h1 { font-size: 52px; color: #6558c9; }
+
+.home p { margin: 20px 0 30px; line-height: 1.6; }
+
+/* Second button is outlined so Login stands out more */
+.button.outline {
+    background-color: white;
+    color: #6558c9;
+    border: 2px solid #6558c9;
+    padding: 10px 20px;
+    margin: 5px;
+}
+
+/* Centres the registration form */
+.register { padding: 30px 20px; }
+.register .box { max-width: 420px; margin: 0 auto; }
+.register h1 { margin-bottom: 20px; }
+
+/* Small links under the login button */
+.login-box .login-links { margin: 18px 0 0; text-align: center; }
+.login-links a { color: #6558c9; }
+
+/* Wide box for the supervisor table; it scrolls on small screens */
+.box.wide { max-width: none; overflow-x: auto; margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+
+/* Space between lines inside requirement cards */
+#requirementList .box > *, #reviewList .box > * { margin-bottom: 8px; }
+#requirementList .box, #reviewList .box { border: 1px solid #ddd; overflow-wrap: anywhere; }
+.cards { flex-wrap: wrap; }
+input[type="file"] { display: block; max-width: 100%; }
+
+/* Star icon for the Recommended Skills menu item */
+.sidebar nav a[href="recommended-skills.html"]::before { content: "\2605  "; }
+
+/* Space around skill buttons; faded means this status is already chosen */
+.skill-button { margin: 8px 8px 0 0; }
+.skill-button:disabled { opacity: 0.45; cursor: default; }
+#skillCards h3 { margin-bottom: 8px; }

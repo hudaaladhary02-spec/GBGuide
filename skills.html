@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendations | GPGuide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-role="student">
+    <!-- Same menu on every page, so users do not get lost -->
+    <div class="sidebar">
+        <h2>GPGuide</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="my-project.html">New Project</a>
+            <a href="skills.html" class="active">Recommendations</a>
+            <a href="recommended-skills.html">Recommended Skills</a>
+            <a href="evidence.html">Progress</a>
+        </nav>
+        <!-- Lets the student leave their account -->
+        <button type="button" class="logout-btn" id="logoutButton">Log out</button>
+    </div>
+
+    <!-- Main content of this page -->
+    <main class="main">
+        <!-- Tells the user where they are and what to do -->
+        <header>
+            <h1>Recommendations</h1>
+            <p>Skills and deliverables for your project.</p>
+        </header>
+
+        <!-- Says if the list is official or only a suggestion -->
+        <p class="notice" id="sourceNote"></p>
+
+        <section class="box">
+            <h2>Skills to learn</h2>
+            <ul id="skillList"></ul>
+        </section>
+
+        <section class="box">
+            <h2>Deliverables to prepare</h2>
+            <p>Choose a file for each one. This prototype saves its name and size only. Allowed: PDF, DOCX, PPTX, PNG, JPG, ZIP (10 MB).</p>
+            <p class="message" id="message" role="status"></p>
+            <!-- One upload card for each deliverable -->
+            <div id="requirementList" data-upload="yes"></div>
+        </section>
+
+        <a class="button" href="evidence.html">Update Progress</a>
+    </main>
+
+    <!-- Rules load first because script.js uses them -->
+    <script src="recommendations.js"></script>
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

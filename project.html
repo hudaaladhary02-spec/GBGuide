@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Project | GPGuide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-role="supervisor">
+    <!-- Same menu on every page, so users do not get lost -->
+    <div class="sidebar">
+        <h2>GPGuide</h2>
+        <nav>
+            <a href="supervisor.html" class="active">Supervisor Dashboard</a>
+        </nav>
+        <button type="button" class="logout-btn" id="logoutButton">Log out</button>
+    </div>
+    <main class="main">
+        <!-- Full details of one project -->
+        <header><h1 id="projectTitle">Project</h1><p id="projectInfo"></p><p id="projectText"></p></header>
+        <section class="box">
+            <progress id="progressBar" value="0" max="100"></progress>
+            <p id="progressText"></p>
+        </section>
+        <!-- The student's skills; the supervisor can only view them -->
+        <section class="box">
+            <h2>Recommended Skills</h2>
+            <p id="skillSummary"></p>
+            <ul id="studentSkills"></ul>
+        </section>
+        <!-- Comments about the whole project -->
+        <section class="box">
+            <h2>Project feedback</h2>
+            <div id="feedbackList"></div>
+            <label for="feedbackText">New comment</label>
+            <textarea id="feedbackText" rows="3" maxlength="1000"></textarea>
+            <button type="button" class="button" id="sendFeedback">Send Feedback</button>
+        </section>
+        <p class="message" id="message" role="status"></p>
+        <!-- One review form for each requirement -->
+        <div id="reviewList"></div>
+    </main>
+    <script src="recommendations.js"></script>
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script src="supervisor.js"></script>
+</body>
+</html>

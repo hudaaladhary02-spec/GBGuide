@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisor Dashboard | GPGuide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-role="supervisor">
+    <!-- Same menu on every page, so users do not get lost -->
+    <div class="sidebar">
+        <h2>GPGuide</h2>
+        <nav>
+            <a href="supervisor.html" class="active">Supervisor Dashboard</a>
+        </nav>
+        <button type="button" class="logout-btn" id="logoutButton">Log out</button>
+    </div>
+    <main class="main">
+        <header><h1>Supervisor Dashboard</h1></header>
+        <!-- Totals for the assigned students -->
+        <section class="cards">
+            <div class="card"><h3>Assigned students</h3><p class="number" id="totalStudents">0</p></div>
+            <div class="card"><h3>Total projects</h3><p class="number" id="totalProjects">0</p></div>
+            <div class="card"><h3>Projects under review</h3><p class="number" id="underReview">0</p></div>
+            <div class="card"><h3>Pending reviews</h3><p class="number" id="pendingReviews">0</p></div>
+        </section>
+        <!-- One row for each assigned student -->
+        <section class="box wide">
+            <h2>Student Projects</h2>
+            <table>
+                <thead><tr><th>Student</th><th>Project</th><th>Field</th><th>Type</th><th>Progress</th><th>Review status</th><th>Action</th></tr></thead>
+                <tbody id="studentRows"></tbody>
+            </table>
+        </section>
+    </main>
+    <script src="recommendations.js"></script>
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script src="supervisor.js"></script>
+</body>
+</html>

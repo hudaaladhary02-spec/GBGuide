@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Project | GPGuide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-role="student">
+    <!-- Same menu on every page, so users do not get lost -->
+    <div class="sidebar">
+        <h2>GPGuide</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="my-project.html" class="active">New Project</a>
+            <a href="skills.html">Recommendations</a>
+            <a href="recommended-skills.html">Recommended Skills</a>
+            <a href="evidence.html">Progress</a>
+        </nav>
+        <!-- Lets the student leave their account -->
+        <button type="button" class="logout-btn" id="logoutButton">Log out</button>
+    </div>
+
+    <!-- Main content of this page -->
+    <main class="main">
+        <!-- Tells the user where they are and what to do -->
+        <header>
+            <h1>New Project</h1>
+            <p>Fill in every field, then press Create Project.</p>
+        </header>
+
+        <!-- Collects the details needed to choose recommendations -->
+        <form id="projectForm" class="box" novalidate>
+            <label for="projectName">Project name</label>
+            <input type="text" id="projectName">
+
+            <label for="projectDescription">Short description</label>
+            <textarea id="projectDescription" rows="3"></textarea>
+
+            <label for="academicField">Academic field</label>
+            <select id="academicField">
+                <option value="">Choose a field</option>
+                <option>Computing</option>
+                <option>Business</option>
+                <option>Logistics</option>
+            </select>
+
+            <!-- Filled by JavaScript because types depend on the field -->
+            <label for="projectType">Project type</label>
+            <select id="projectType">
+                <option value="">Choose a field first</option>
+            </select>
+
+            <!-- Shows success or error messages -->
+            <p class="message" id="message" role="status"></p>
+            <button type="submit" class="button">Create Project</button>
+        </form>
+    </main>
+
+    <!-- Rules load first because script.js uses them -->
+    <script src="recommendations.js"></script>
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

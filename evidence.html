@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress | GPGuide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-role="student">
+    <!-- Same menu on every page, so users do not get lost -->
+    <div class="sidebar">
+        <h2>GPGuide</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="my-project.html">New Project</a>
+            <a href="skills.html">Recommendations</a>
+            <a href="recommended-skills.html">Recommended Skills</a>
+            <a href="evidence.html" class="active">Progress</a>
+        </nav>
+        <!-- Lets the student leave their account -->
+        <button type="button" class="logout-btn" id="logoutButton">Log out</button>
+    </div>
+
+    <!-- Main content of this page -->
+    <main class="main">
+        <!-- Tells the user where they are and what to do -->
+        <header>
+            <h1>Progress</h1>
+            <p>See approvals and supervisor comments.</p>
+        </header>
+
+        <section class="box">
+            <!-- Visual view of how much work is done -->
+            <h2>Deliverables Progress</h2>
+            <progress id="progressBar" value="0" max="100"></progress>
+            <p id="progressText">0% complete</p>
+            <!-- Status and feedback for each requirement -->
+            <!-- Skills progress is shown in its own box -->
+        <section class="box">
+            <h2>Skills Progress</h2>
+            <progress id="skillBar" value="0" max="100"></progress>
+            <p id="skillText"></p>
+        </section>
+        <!-- Feedback about the whole project -->
+        <section class="box" id="projectFeedback"><h3>Project feedback</h3></section>
+        <div id="requirementList"></div>
+        </section>
+    </main>
+
+    <!-- Rules load first because script.js uses them -->
+    <script src="recommendations.js"></script>
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

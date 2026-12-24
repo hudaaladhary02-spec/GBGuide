@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommended Skills | GPGuide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-role="student">
+    <!-- Same menu on every page, so users do not get lost -->
+    <div class="sidebar">
+        <h2>GPGuide</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="my-project.html">New Project</a>
+            <a href="skills.html">Recommendations</a>
+            <a href="recommended-skills.html" class="active">Recommended Skills</a>
+            <a href="evidence.html">Progress</a>
+        </nav>
+        <!-- Lets the student leave their account -->
+        <button type="button" class="logout-btn" id="logoutButton">Log out</button>
+    </div>
+
+    <!-- Main content of this page -->
+    <main class="main">
+        <header>
+            <h1>Recommended Skills</h1>
+            <p>Track the skills you need for your project.</p>
+        </header>
+        <!-- Skills progress only; deliverables are counted separately -->
+        <section class="box">
+            <h2>Skills Progress</h2>
+            <progress id="skillBar" value="0" max="100"></progress>
+            <p id="skillText"></p>
+        </section>
+        <p class="message" id="message" role="status"></p>
+        <!-- One card for each skill -->
+        <div id="skillCards"></div>
+    </main>
+    <script src="recommendations.js"></script>
+    <script src="skill-info.js"></script>
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script src="recommended-skills.js"></script>
+</body>
+</html>

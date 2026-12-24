@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | GPGuide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-role="student">
+    <!-- Same menu on every page, so users do not get lost -->
+    <div class="sidebar">
+        <h2>GPGuide</h2>
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="my-project.html">New Project</a>
+            <a href="skills.html">Recommendations</a>
+            <a href="recommended-skills.html">Recommended Skills</a>
+            <a href="evidence.html">Progress</a>
+        </nav>
+        <!-- Lets the student leave their account -->
+        <button type="button" class="logout-btn" id="logoutButton">Log out</button>
+    </div>
+
+    <!-- Main content of this page -->
+    <main class="main">
+        <!-- Tells the user where they are and what to do -->
+        <header>
+            <h1>Dashboard</h1>
+            <p>See your project and how far you are.</p>
+        </header>
+
+        <!-- Shows the current project and the next step -->
+        <section class="welcome">
+            <h2 id="welcomeTitle">You have no project yet.</h2>
+            <p id="welcomeText">Start by creating one.</p>
+            <a class="button light" id="welcomeButton" href="my-project.html">Create Project</a>
+        </section>
+
+        <!-- Quick numbers about the project -->
+        <section class="cards">
+            <div class="card"><h3>Skills progress</h3><p class="number" id="skillProgress">0%</p></div>
+            <div class="card"><h3>Project completion</h3><p class="number" id="completion">0%</p></div>
+            <div class="card"><h3>Recommended skills</h3><p class="number" id="skillCount">0</p></div>
+            <div class="card"><h3>Approved deliverables</h3><p class="number" id="doneCount">0</p></div>
+        </section>
+
+        <!-- Lets the student read the supervisor's feedback here -->
+        <h2>Supervisor feedback</h2>
+        <!-- Feedback about the whole project -->
+        <section class="box" id="projectFeedback"><h3>Project feedback</h3></section>
+        <div id="requirementList"></div>
+    </main>
+
+    <!-- Rules load first because script.js uses them -->
+    <script src="recommendations.js"></script>
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
