@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <!-- Makes the page fit phone screens -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Project | GPGuide</title>
+    <title>Create New Project | GPGuide</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body data-role="student">
@@ -13,10 +13,11 @@
         <h2>GPGuide</h2>
         <nav>
             <a href="dashboard.html">Dashboard</a>
-            <a href="my-project.html" class="active">New Project</a>
-            <a href="skills.html">Recommendations</a>
-            <a href="recommended-skills.html">Recommended Skills</a>
-            <a href="evidence.html">Progress</a>
+            <a href="my-project.html" class="active">Create New Project</a>
+            <a href="skills-recommendations.html">Skills Recommendations</a>
+            <a href="required-evidence.html">Required Project Evidence</a>
+            <a href="progress-tracking.html">Progress Tracking</a>
+            <a href="supervisor-review.html">Supervisor Review</a>
         </nav>
         <!-- Lets the student leave their account -->
         <button type="button" class="logout-btn" id="logoutButton">Log out</button>
@@ -26,17 +27,17 @@
     <main class="main">
         <!-- Tells the user where they are and what to do -->
         <header>
-            <h1>New Project</h1>
+            <h1>Create New Project</h1>
             <p>Fill in every field, then press Create Project.</p>
         </header>
 
         <!-- Collects the details needed to choose recommendations -->
         <form id="projectForm" class="box" novalidate>
             <label for="projectName">Project name</label>
-            <input type="text" id="projectName">
+            <input type="text" id="projectName" maxlength="100">
 
             <label for="projectDescription">Short description</label>
-            <textarea id="projectDescription" rows="3"></textarea>
+            <textarea id="projectDescription" rows="3" maxlength="1000"></textarea>
 
             <label for="academicField">Academic field</label>
             <select id="academicField">

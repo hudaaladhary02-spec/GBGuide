@@ -6,7 +6,7 @@ function logIn(event) {
     let password = document.getElementById("password").value;
     let message = document.getElementById("loginMessage");
 
-    if (email === "" || password === "") {
+    if (email === "" || password.trim() === "") {
         message.textContent = "Please enter your email and password.";
         return;
     }

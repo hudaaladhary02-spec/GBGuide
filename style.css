@@ -1,317 +1,293 @@
-/* ==================================
-   GENERAL SETTINGS
-   ================================== */
-
-/* The universal selector applies these settings to all HTML elements */
-* {
-    margin: 0;          /* Removes default outer spacing */
-    padding: 0;         /* Removes default inner spacing */
-    box-sizing: border-box; /* Includes padding and border in element width */
+/* ---------- Design settings: change a color here and every page follows ---------- */
+:root {
+    --purple: #574bb8;
+    --purple-dark: #463b9c;
+    --purple-soft: #eeecfa;
+    --navy: #211f37;
+    --text: #25243a;
+    --muted: #65647a;
+    --border: #e3e2ec;
+    --background: #f6f6fa;
+    --shadow: 0 1px 3px rgba(33, 31, 55, 0.06), 0 6px 18px rgba(33, 31, 55, 0.05);
+    --radius: 12px;
 }
 
-/* Styles the entire website body */
+/* Predictable sizing and no default spacing */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- Typography: one readable font and a clear size order ---------- */
 body {
-    background-color: #f5f6fb; /* Sets the page background color */
-    font-family: Arial, sans-serif; /* Sets the text font */
-    color: #20243a; /* Sets the default text color */
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--background);
 }
+h1, h2, h3 { line-height: 1.25; font-weight: 700; }
+h1 { font-size: 30px; letter-spacing: -0.4px; }
+h2 { font-size: 20px; }
+h3 { font-size: 17px; font-weight: 600; }
+label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
 
-
-/* ==================================
-   SIDEBAR
-   ================================== */
-
-/* Styles the sidebar container */
+/* ---------- Sidebar ---------- */
 .sidebar {
-    width: 240px; /* Sets sidebar width */
-    height: 100%; /* Makes sidebar height equal to screen height */
-    background-color: #24233d; /* Sets dark purple background */
-    position: fixed; /* Keeps sidebar in the same position while scrolling */
-    top: 0;  /* Places sidebar at the top */
-    left: 0; /* Places sidebar at the left */
-    padding: 25px; /* Adds inner spacing */
-    color: white; /* Sets default sidebar text color */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 16px;
+    background-color: var(--navy);
+    color: white;
 }
-
-/* Styles the GPGuide website name */
-.sidebar h2 {
-    margin-bottom: 35px; /* Adds space below the website name */
-}
-
-/* Styles all navigation links */
+.sidebar h2 { font-size: 24px; padding: 0 12px; margin-bottom: 28px; }
 .sidebar nav a {
-    display: block; /* Places each link on a separate line */
-    color: #d5d3e6; /* Sets link text color */
-    text-decoration: none; /* Removes underline from links */
-    padding: 14px 10px; /* Adds space inside each link */
-    margin-bottom: 8px; /* Adds space between links */
-    border-radius: 8px; /* Makes link corners rounded */
-}
-
-/* Changes link appearance when the mouse hovers over it */
-.sidebar nav a:hover {
-    background-color: #393752; /* Changes link background */
-    color: white; /* Changes link text to white */
-}
-
-
-/* ==================================
-   MAIN CONTENT
-   ================================== */
-
-/* Styles the main dashboard area */
-.main {
-    margin-left: 240px; /* Creates space for the fixed sidebar */
-    padding: 30px; /* Adds space around dashboard content */
-}
-
-/* Styles the page header */
-header {
-    margin-bottom: 25px; /* Adds space below the header */
-}
-
-/* Styles the main page title */
-header h1 {
-    margin-bottom: 8px; /* Adds space below the title */
-}
-
-
-/* ==================================
-   WELCOME SECTION
-   ================================== */
-
-/* Styles the welcome banner */
-.welcome {
-    background-color: #6558c9; /* Sets purple background */
-    color: white; /* Makes text white */
-    padding: 30px; /* Adds inner spacing */
-    border-radius: 15px; /* Rounds the banner corners */
-    margin-bottom: 25px; /* Adds space below the banner */
-}
-
-/* Styles the welcome heading */
-.welcome h2 {
-    margin-bottom: 10px; /* Adds space below the heading */
-}
-
-
-/* ==================================
-   STATISTICS CARDS
-   ================================== */
-
-/* Arranges the three cards horizontally */
-.cards {
-    display: flex; /* Places cards next to each other */
-    gap: 20px; /* Adds space between cards */
-}
-
-/* Styles each individual statistics card */
-.card {
-    background-color: white; /* Sets card background to white */
-    padding: 25px; /* Adds inner spacing */
-    border-radius: 12px; /* Rounds card corners */
-    flex: 1; /* Gives all cards equal available width */
-}
-
-/* Styles the card headings */
-.card h3 {
-    color: #747b91; /* Sets heading text color */
-    font-size: 15px; /* Sets heading font size */
-    margin-bottom: 15px; /* Adds space below heading */
-}
-
-/* Styles the statistics numbers */
-.card .number {
-    font-size: 30px; /* Makes numbers larger */
-    color: #6558c9; /* Sets numbers to purple */
-}
-
-/* Shows which page is open */
-.sidebar nav a.active {
-    background-color: #6558c9;
-    color: white;
-}
-
-/* Breaks very long project names so they stay on screen */
-.welcome { overflow-wrap: anywhere; }
-
-/* White boxes group related content */
-.box {
-    background-color: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    max-width: 650px;
-}
-
-/* Keeps list items inside their box and easy to read */
-.box ul {
-    margin: 12px 0 0 20px;
-    line-height: 1.8;
-}
-
-/* Puts each label above its field */
-label {
     display: block;
-    margin-bottom: 6px;
-}
-
-/* Makes all fields the same size */
-input:not([type="checkbox"]), select, textarea {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 18px;
-    border: 1px solid #bbb;
-    border-radius: 7px;
-    font: inherit;
-}
-
-/* One button style so actions are easy to spot */
-.button, .logout-btn {
-    display: inline-block;
-    padding: 12px 22px;
-    background-color: #6558c9;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
+    padding: 11px 12px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    color: #cfcde0;
     text-decoration: none;
     font-size: 15px;
+    transition: background-color 0.2s, color 0.2s;
+}
+.sidebar nav a:hover { background-color: rgba(255, 255, 255, 0.08); color: white; }
+.sidebar nav a.active { background-color: var(--purple); color: white; font-weight: 600; }
+
+/* Menu icons: every item uses the same size and line style */
+.sidebar nav a { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.sidebar nav a::before {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+.sidebar nav a[href="dashboard.html"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M4%204h7v7H4zM13%204h7v7h-7zM4%2013h7v7H4zM13%2013h7v7h-7z%27/%3E%3C/svg%3E"); }
+.sidebar nav a[href="my-project.html"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M12%205v14M5%2012h14%27/%3E%3C/svg%3E"); }
+.sidebar nav a[href="skills-recommendations.html"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M12%204l2.5%205%205.5.8-4%203.9%201%205.5-5-2.6-5%202.6%201-5.5-4-3.9%205.500-.8z%27/%3E%3C/svg%3E"); }
+.sidebar nav a[href="required-evidence.html"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M6%203h8l4%204v14H6zM14%203v4h4M9%2013h6M9%2017h6%27/%3E%3C/svg%3E"); }
+.sidebar nav a[href="progress-tracking.html"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M5%2020v-6M12%2020V5M19%2020v-10%27/%3E%3C/svg%3E"); }
+.sidebar nav a[href="supervisor-review.html"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M4%205h16v11H10l-5%204v-4H4zM8.500%2010.500l2.5%202.500%204.500-4.500%27/%3E%3C/svg%3E"); }
+.sidebar nav a[href="supervisor.html"] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M4%204h7v7H4zM13%204h7v7h-7zM4%2013h7v7H4zM13%2013h7v7h-7z%27/%3E%3C/svg%3E"); }
+
+/* ---------- Page layout: same width and spacing on every page ---------- */
+.main { margin-left: 250px; padding: 40px; max-width: 1330px; }
+.main header { margin-bottom: 28px; }
+.main header p { color: var(--muted); margin-top: 6px; }
+.main > h2 { margin: 12px 0 16px; }
+
+/* ---------- Cards and boxes ---------- */
+.box, .card, .welcome {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.box, .card { background-color: white; border: 1px solid var(--border); }
+.box { max-width: 760px; padding: 24px; margin-bottom: 20px; overflow-wrap: anywhere; }
+.box.wide { max-width: none; overflow-x: auto; }
+.box h2 { margin-bottom: 14px; }
+.box ul { margin-left: 20px; }
+.box li { padding: 2px 0; }
+
+/* Banner for the current project */
+.welcome {
+    padding: 28px;
+    margin-bottom: 20px;
+    background-color: var(--purple);
+    color: white;
+    overflow-wrap: anywhere;
 }
 
-/* White button that stands out on the purple banner */
-.welcome .button.light {
-    background-color: white;
-    color: #6558c9;
-    margin-top: 15px;
+/* Dashboard numbers share the available width equally */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
 }
+.card { padding: 20px; }
+.card h3 { font-size: 14px; color: var(--muted); }
+.card .number { font-size: 32px; font-weight: 700; color: var(--purple); margin-top: 8px; }
 
-/* Separates logout from the page links */
-.logout-btn {
-    margin-top: 20px;
-    background-color: #393752;
-}
-
-/* Red for errors, green for success */
-.message { margin-bottom: 12px; color: #b3261e; }
-.message.success { color: #1b6e34; }
-
-/* Draws attention to where the recommendations come from */
+/* Source note on the recommendations page */
 .notice {
-    border-left: 5px solid #6558c9;
-    padding: 10px 15px;
+    max-width: 760px;
+    padding: 12px 16px;
     margin-bottom: 20px;
+    background-color: var(--purple-soft);
+    border-left: 4px solid var(--purple);
+    border-radius: 8px;
 }
 
-/* Wide progress bar is easier to read */
-progress { width: 100%; height: 20px; }
+/* Spacing inside skill and requirement cards */
+#requirementList .box > *, #reviewList .box > *, #skillCards .box > * { margin-bottom: 8px; }
+#requirementList .box a { display: inline-block; }
 
-/* Gives each checklist line enough space to click */
-.check-item { padding: 8px 0; }
-
-/* Covers the page so it cannot be used before login */
-.login-popup {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    background-color: #24233d;
-    justify-content: center;
+/* ---------- Buttons: one size and shape everywhere ---------- */
+.button, .logout-btn {
+    display: inline-flex;
     align-items: center;
-    padding: 20px;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background-color: var(--purple);
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.button:hover { background-color: var(--purple-dark); }
+.button.outline, .welcome .button.light { background-color: white; color: var(--purple); }
+.button.outline { border-color: var(--purple); }
+.button.outline:hover, .welcome .button.light:hover { background-color: var(--purple-soft); }
+.welcome .button.light { margin-top: 16px; }
+.button:disabled { opacity: 0.45; cursor: default; background-color: var(--purple); }
+.skill-button { margin: 8px 8px 0 0; }
+.logout-btn { margin-top: 24px; background-color: rgba(255, 255, 255, 0.1); }
+.logout-btn:hover { background-color: rgba(255, 255, 255, 0.18); }
+
+/* ---------- Forms ---------- */
+input:not([type="checkbox"]):not([type="file"]), select, textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    border: 1px solid #c9c7d8;
+    border-radius: 8px;
+    background-color: white;
+    color: var(--text);
+    font: inherit;
+}
+textarea { resize: vertical; }
+input[type="file"] { display: block; max-width: 100%; margin: 8px 0 12px; font: inherit; font-size: 14px; }
+input[type="file"]::file-selector-button {
+    padding: 8px 14px;
+    margin-right: 12px;
+    border: 1px solid #c9c7d8;
+    border-radius: 8px;
+    background-color: white;
+    font: inherit;
+    cursor: pointer;
 }
 
-/* Keeps the login box narrow */
-.login-box { width: 100%; max-width: 350px; }
-.login-box p { margin: 8px 0 20px; }
-
-/* On phones, the menu moves to the top and cards stack */
-@media (max-width: 700px) {
-    .sidebar { position: static; width: 100%; height: auto; }
-    .main { margin-left: 0; padding: 20px; }
-    .cards { flex-direction: column; }
-    /* Links sit side by side so the page content shows sooner */
-    .sidebar { padding: 15px; }
-    .sidebar h2 { margin-bottom: 10px; }
-    .sidebar nav { display: flex; flex-wrap: wrap; gap: 5px; }
-    .sidebar nav a { margin-bottom: 0; padding: 10px; }
-    .logout-btn { margin-top: 10px; }
+/* A clear outline shows keyboard users where they are */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #9a8ff0;
+    outline-offset: 2px;
 }
 
-/* Makes the website name the first thing seen on the login box */
-.login-box .brand {
-    text-align: center;
-    padding-bottom: 15px;
-    margin-bottom: 20px;
-    border-bottom: 2px solid #e8e5ff;
+/* Error and success messages */
+.message { margin-bottom: 12px; color: #a8241d; font-weight: 600; }
+.message:empty { margin: 0; }
+.message.success { color: #1b6b35; }
+
+/* ---------- Progress bar and table ---------- */
+progress {
+    width: 100%;
+    height: 12px;
+    margin: 4px 0 8px;
+    appearance: none;
+    border: none;
+    border-radius: 99px;
+    overflow: hidden;
+    background-color: var(--purple-soft);
 }
+progress::-webkit-progress-bar { background-color: var(--purple-soft); }
+progress::-webkit-progress-value { background-color: var(--purple); }
+progress::-moz-progress-bar { background-color: var(--purple); }
 
-/* Large purple name that is easy to read */
-.login-box .brand h2 { font-size: 34px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { font-size: 13px; color: var(--muted); background-color: var(--background); }
+tbody tr:hover { background-color: #fafaff; }
+td .button { white-space: nowrap; }
 
-/* Keeps the subtitle close to the name */
-.login-box .brand p { margin: 4px 0 0; }
-
-/* A plus sign helps users spot where to add a project */
-.sidebar nav a[href="my-project.html"]::before { content: "+ "; }
-
-/* Purple bar that matches the sidebar, used before login */
+/* ---------- Home, login and registration ---------- */
 .top-nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 25px;
-    padding: 18px;
-    background-color: #24233d;
+    gap: 8px;
+    padding: 14px;
+    background-color: var(--navy);
 }
+.top-nav a { padding: 8px 14px; border-radius: 8px; color: white; text-decoration: none; }
+.top-nav a:hover { background-color: rgba(255, 255, 255, 0.1); }
 
-.top-nav a { color: white; text-decoration: none; }
+.home { max-width: 640px; margin: 0 auto; padding: 88px 20px; text-align: center; }
+.home h1 { font-size: 54px; color: var(--purple); }
+.home h2 { margin-top: 8px; font-size: 24px; }
+.home p { margin: 20px 0 32px; color: var(--muted); font-size: 18px; }
+.home .button { min-width: 170px; margin: 6px; }
 
-/* Centres the Home page text so it is read first */
-.home {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 70px 20px;
-    text-align: center;
+.register { padding: 40px 20px; }
+.register .box { max-width: 440px; margin: 0 auto; padding: 32px; }
+.register h1 { margin-bottom: 16px; text-align: center; }
+.register p { margin-bottom: 14px; }
+.register .button { width: 100%; }
+
+/* The login screen covers the whole page and scrolls on short screens */
+.login-popup {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    overflow-y: auto;
+    padding: 20px;
+    background-color: var(--navy);
 }
-
-/* Large website name */
-.home h1 { font-size: 52px; color: #6558c9; }
-
-.home p { margin: 20px 0 30px; line-height: 1.6; }
-
-/* Second button is outlined so Login stands out more */
-.button.outline {
-    background-color: white;
-    color: #6558c9;
-    border: 2px solid #6558c9;
-    padding: 10px 20px;
-    margin: 5px;
-}
-
-/* Centres the registration form */
-.register { padding: 30px 20px; }
-.register .box { max-width: 420px; margin: 0 auto; }
-.register h1 { margin-bottom: 20px; }
-
-/* Small links under the login button */
+.login-box { width: 100%; max-width: 400px; margin: auto; padding: 32px; }
+.login-box .brand { text-align: center; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+.login-box .brand h2 { font-size: 34px; margin: 0; color: var(--purple); }
+.login-box .brand p { margin: 2px 0 0; color: var(--muted); }
+.login-box > p { margin: 4px 0 18px; color: var(--muted); }
+.login-box .button { width: 100%; }
 .login-box .login-links { margin: 18px 0 0; text-align: center; }
-.login-links a { color: #6558c9; }
+.login-links a { color: var(--purple); }
 
-/* Wide box for the supervisor table; it scrolls on small screens */
-.box.wide { max-width: none; overflow-x: auto; margin-top: 20px; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+/* ---------- Small screens: menu moves to the top ---------- */
+@media (max-width: 800px) {
+    .sidebar { position: static; width: 100%; height: auto; padding: 16px; }
+    .sidebar h2 { margin-bottom: 12px; }
+    .sidebar nav { display: flex; flex-wrap: wrap; gap: 4px; }
+    .sidebar nav a { margin: 0; padding: 9px 12px; font-size: 14px; }
+    .logout-btn { align-self: flex-start; margin-top: 12px; min-height: 40px; }
+    .main { margin-left: 0; padding: 24px 16px; }
+    h1 { font-size: 26px; }
+    .home { padding: 48px 20px; }
+    .home h1 { font-size: 42px; }
+    .box { padding: 18px; }
+}
 
-/* Space between lines inside requirement cards */
-#requirementList .box > *, #reviewList .box > * { margin-bottom: 8px; }
-#requirementList .box, #reviewList .box { border: 1px solid #ddd; overflow-wrap: anywhere; }
-.cards { flex-wrap: wrap; }
-input[type="file"] { display: block; max-width: 100%; }
+/* Respect users who prefer no movement */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
 
-/* Star icon for the Recommended Skills menu item */
-.sidebar nav a[href="recommended-skills.html"]::before { content: "\2605  "; }
+/* Boxes placed inside other boxes stay flat, so the page does not look crowded */
+.box .box { max-width: none; box-shadow: none; margin: 16px 0 0; }
 
-/* Space around skill buttons; faded means this status is already chosen */
-.skill-button { margin: 8px 8px 0 0; }
-.skill-button:disabled { opacity: 0.45; cursor: default; }
-#skillCards h3 { margin-bottom: 8px; }
+/* On phones the table scrolls sideways, so words are not broken into letters */
+.box.wide { overflow-wrap: normal; }
+.box.wide table { min-width: 720px; }
+
+/* On phones the menu uses two equal columns */
+@media (max-width: 800px) {
+    .sidebar nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .sidebar nav a { gap: 8px; }
+}
+
+/* Wide enough for the longest menu name to stay on one line */
+@media (min-width: 801px) {
+    .sidebar { width: 270px; }
+    .main { margin-left: 270px; }
+}

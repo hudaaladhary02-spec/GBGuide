@@ -10,9 +10,11 @@ function createAccount(event) {
     let message = document.getElementById("registerMessage");
     message.className = "message";
 
-    if (name === "" || email === "" || password === "") {
+    if (name === "" || email === "" || password.trim() === "") {
         message.textContent = "Please fill in every field.";
-    } else if (password.length < 6) {
+    } else if (!/\p{L}/u.test(name) || name.length > 100) {
+        message.textContent = "Enter a name with letters, up to 100 characters.";
+    } else if (password.trim().length < 6) {
         message.textContent = "Use 6 or more characters for the password.";
     } else if (password !== confirmPassword) {
         message.textContent = "The passwords do not match.";
@@ -23,7 +25,9 @@ function createAccount(event) {
     } else {
         let data = loadData();
         data.users.push({ name: name, email: email, password: password, role: "student" });
-        saveData(data);
+        if (!saveData(data)) {
+            return;
+        }
         message.className = "message success";
         message.textContent = "Account created. Choose Login to continue.";
     }

@@ -13,10 +13,11 @@
         <h2>GPGuide</h2>
         <nav>
             <a href="dashboard.html" class="active">Dashboard</a>
-            <a href="my-project.html">New Project</a>
-            <a href="skills.html">Recommendations</a>
-            <a href="recommended-skills.html">Recommended Skills</a>
-            <a href="evidence.html">Progress</a>
+            <a href="my-project.html">Create New Project</a>
+            <a href="skills-recommendations.html">Skills Recommendations</a>
+            <a href="required-evidence.html">Required Project Evidence</a>
+            <a href="progress-tracking.html">Progress Tracking</a>
+            <a href="supervisor-review.html">Supervisor Review</a>
         </nav>
         <!-- Lets the student leave their account -->
         <button type="button" class="logout-btn" id="logoutButton">Log out</button>
@@ -37,19 +38,13 @@
             <a class="button light" id="welcomeButton" href="my-project.html">Create Project</a>
         </section>
 
-        <!-- Quick numbers about the project -->
+        <!-- Summary numbers only; details are on their own pages -->
         <section class="cards">
-            <div class="card"><h3>Skills progress</h3><p class="number" id="skillProgress">0%</p></div>
-            <div class="card"><h3>Project completion</h3><p class="number" id="completion">0%</p></div>
-            <div class="card"><h3>Recommended skills</h3><p class="number" id="skillCount">0</p></div>
-            <div class="card"><h3>Approved deliverables</h3><p class="number" id="doneCount">0</p></div>
+            <div class="card"><h3>Total Skills</h3><p class="number" id="totalSkills">0</p></div>
+            <div class="card"><h3>Completed Skills</h3><p class="number" id="doneSkills">0</p></div>
+            <div class="card"><h3>Total Required Project Evidence</h3><p class="number" id="totalEvidence">0</p></div>
+            <div class="card"><h3>Approved Evidence</h3><p class="number" id="approvedEvidence">0</p></div>
         </section>
-
-        <!-- Lets the student read the supervisor's feedback here -->
-        <h2>Supervisor feedback</h2>
-        <!-- Feedback about the whole project -->
-        <section class="box" id="projectFeedback"><h3>Project feedback</h3></section>
-        <div id="requirementList"></div>
     </main>
 
     <!-- Rules load first because script.js uses them -->

@@ -26,6 +26,11 @@ function createProject(event, hasProject) {
         showMessage(message, "Please fill in every field.");
         return;
     }
+    // A name needs real letters, and long text is not accepted
+    if (!/\p{L}/u.test(project.name) || project.name.length > 100 || project.description.length > 1000) {
+        showMessage(message, "Use a name with letters (up to 100) and a description up to 1000 characters.");
+        return;
+    }
     // Ask first, because a new project deletes the old files and reviews
     if (hasProject && !confirm("Replace your current project and its progress?")) {
         return;
@@ -33,42 +38,71 @@ function createProject(event, hasProject) {
     // A new project starts with no files and no comments
     let data = loadData();
     let email = currentUser().email;
+    project.version = Date.now();
     data.projects[email] = project;
     delete data.submissions[email];
     delete data.comments[email];
     if (data.skillStatus) {
         delete data.skillStatus[email];
     }
-    saveData(data);
-    window.location.href = "skills.html";
+    if (saveData(data)) {
+        window.location.href = "skills-recommendations.html";
+    }
+}
+
+// First bytes of each allowed file type, and the type names browsers report
+const FILE_RULES = {
+    pdf: ["25504446", "pdf"], png: ["89504e47", "png"], jpg: ["ffd8ff", "jpeg"], jpeg: ["ffd8ff", "jpeg"],
+    zip: ["504b0304", "zip"], docx: ["504b0304", "wordprocessingml"], pptx: ["504b0304", "presentationml"]
+};
+
+// This function checks the file name, size, type and first bytes
+async function checkFile(file) {
+    if (!ALLOWED_FILES.test(file.name) || file.size === 0 || file.size > MAX_SIZE) {
+        return false;
+    }
+    let rule = FILE_RULES[file.name.split(".").pop().toLowerCase()];
+    // Some computers report no type, or a general one, for ZIP and Office files
+    if (file.type && file.type !== "application/octet-stream" && !file.type.includes(rule[1])) {
+        return false;
+    }
+    let bytes = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+    let start = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+    return start.startsWith(rule[0]);
 }
 
 // This function saves the chosen file's details (the file itself is not uploaded)
-function submitFile(requirement, input, message) {
+async function submitFile(requirement, input, message, projectVersion) {
     let file = input.files[0];
     if (!file) {
         showMessage(message, "Choose a file first.");
         return;
     }
-    if (!ALLOWED_FILES.test(file.name) || file.size === 0 || file.size > MAX_SIZE) {
-        showMessage(message, "Use a PDF, DOCX, PPTX, PNG, JPG or ZIP file up to 10 MB.");
+    if (!await checkFile(file)) {
+        showMessage(message, "Use a real PDF, DOCX, PPTX, PNG, JPG or ZIP file up to 10 MB.");
         return;
     }
     let data = loadData();
     let email = currentUser().email;
+    // Stop if the project was replaced in another tab
+    if (!data.projects[email] || data.projects[email].version !== projectVersion) {
+        showMessage(message, "Your project changed. Refresh the page and try again.");
+        return;
+    }
     if (!data.submissions[email]) {
         data.submissions[email] = {};
     }
-    // A new or replaced file always waits for review
+    // One record for each item: a new file replaces the old one and waits for review
     data.submissions[email][requirement] = {
-        file_name: file.name, size: file.size, status: "Pending Review",
+        file_name: file.name, size: file.size, status: "Pending Review", version: Date.now(),
         submitted_at: new Date().toLocaleString()
     };
-    saveData(data);
-    showRequirements(true);
+    if (saveData(data)) {
+        showRequirements(true);
+    }
 }
 
-// This function builds one card for each requirement, with its review
+// This function builds the evidence cards
 function showRequirements(justUploaded) {
     let data = getDetails(currentUser().email);
     let list = document.getElementById("requirementList");
@@ -76,30 +110,40 @@ function showRequirements(justUploaded) {
     list.textContent = "";
 
     for (let requirement of data.requirements) {
-        let card = make("section", "", "box");
         let file = requirement.file;
-        card.append(make("h3", requirement.name), make("p", "Status: " + (file ? file.status : "Not Submitted")));
-
+        // Supervisor Review only lists work that was submitted or commented on
+        if (!canUpload && !file && requirement.comments.length === 0) {
+            continue;
+        }
+        let card = make("section", "", "box");
+        card.append(make("h3", requirement.name));
+        if (canUpload) {
+            card.append(make("p", requirement.description), make("p", "Related skills: " + requirement.skills.join(", ")));
+        }
+        card.append(make("p", "Status: " + (file ? file.status : "Not Submitted")));
         if (file) {
             card.append(fileInfo(file), make("p", "Submitted: " + file.submitted_at));
         }
         card.append(commentList(requirement.comments));
         if (canUpload) {
-            // The browser shows the chosen file name beside this input
             let input = make("input");
             input.type = "file";
             input.accept = ".pdf,.docx,.pptx,.png,.jpg,.jpeg,.zip";
+            input.setAttribute("aria-label", "File for " + requirement.name);
             let button = make("button", file ? "Replace File" : "Upload File", "button");
             let message = make("p", "", "message");
             button.addEventListener("click", function () {
-                submitFile(requirement.name, input, message);
+                submitFile(requirement.name, input, message, data.project.version);
             });
             card.append(input, button, message);
         }
         list.append(card);
     }
+    if (!list.children.length) {
+        list.append(make("p", data.project ? "No work submitted yet." : "Create a project first."));
+    }
     if (justUploaded) {
-        showMessage(document.getElementById("message"), "File details saved. It is waiting for review.", true);
+        showMessage(document.getElementById("message"), "File details saved. Status: Pending Review.", true);
     }
 }
 
@@ -119,23 +163,30 @@ function startPage() {
         document.getElementById("welcomeText").textContent = data.project.field + ", " + data.project.type;
         let button = document.getElementById("welcomeButton");
         button.textContent = "View Recommendations";
-        button.href = "skills.html";
-        document.getElementById("completion").textContent = data.percent + "%";
-        document.getElementById("skillCount").textContent = data.skills.length;
-        document.getElementById("skillProgress").textContent = data.skillPercent + "%";
-        document.getElementById("doneCount").textContent = data.requirements.filter(r => r.file && r.file.status === "Approved").length;
+        button.href = "skills-recommendations.html";
     }
-    if (document.getElementById("skillList")) {
+    // The dashboard shows four summary numbers only
+    if (document.getElementById("totalSkills")) {
+        document.getElementById("totalSkills").textContent = data.skillList.length;
+        document.getElementById("doneSkills").textContent = data.skillList.filter(s => s.status === "Completed").length;
+        document.getElementById("totalEvidence").textContent = data.requirements.length;
+        document.getElementById("approvedEvidence").textContent = data.requirements.filter(r => r.file && r.file.status === "Approved").length;
+    }
+    if (document.getElementById("sourceNote")) {
         document.getElementById("sourceNote").textContent = data.note || "Create a project first to get recommendations.";
-        for (let skill of data.skills) {
-            document.getElementById("skillList").append(make("li", skill));
-        }
     }
+    // Progress page: two bars, then one status line for each evidence item
     if (document.getElementById("progressBar")) {
+        let approved = data.requirements.filter(r => r.file && r.file.status === "Approved").length;
         document.getElementById("progressBar").value = data.percent;
-        document.getElementById("progressText").textContent = data.percent + "% approved";
+        document.getElementById("progressText").textContent = approved + " of " + data.requirements.length + " approved (" + data.percent + "%)";
         document.getElementById("skillBar").value = data.skillPercent;
         document.getElementById("skillText").textContent = data.skillPercent + "% of skills completed";
+        for (let r of data.requirements) {
+            let row = make("tr");
+            row.append(make("td", r.name), make("td", r.file ? r.file.status : "Not Submitted"));
+            document.getElementById("statusRows").append(row);
+        }
     }
     let feedback = document.getElementById("projectFeedback");
     if (feedback && data.project) {

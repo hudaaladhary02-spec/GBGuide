@@ -29,7 +29,8 @@ function showStudents() {
 function reviewCard(requirement) {
     let card = make("section", "", "box");
     let file = requirement.file;
-    card.append(make("h3", requirement.name), commentList(requirement.comments));
+    card.append(make("h3", requirement.name), make("p", requirement.description),
+        make("p", "Related skills: " + requirement.skills.join(", ")), commentList(requirement.comments));
     if (!file) {
         card.append(make("p", "Not Submitted"));
         return card;
@@ -44,15 +45,28 @@ function reviewCard(requirement) {
     comment.rows = 3;
     let button = make("button", "Save Review", "button");
 
+    // Labels for screen readers
+    status.setAttribute("aria-label", "Review status for " + requirement.name);
+    comment.setAttribute("aria-label", "New comment for " + requirement.name);
+
     button.addEventListener("click", function () {
         let data = loadData();
         let email = studentEmail();
-        data.submissions[email][requirement.name].status = status.value;
+        // The student may have replaced the file or project since this page opened
+        let latest = (data.submissions[email] || {})[requirement.name];
+        if (!latest || latest.version !== file.version || latest.submitted_at !== file.submitted_at) {
+            showProject();
+            showMessage(document.getElementById("message"), "The student changed this work. Check it and review again.");
+            return;
+        }
+        latest.status = status.value;
         let text = comment.value.trim();
         if (text) {
             addComment(data, email, requirement.name, text);
         }
-        saveData(data);
+        if (!saveData(data)) {
+            return;
+        }
         showProject();
         showMessage(document.getElementById("message"), "Review saved for " + requirement.name + ".", true);
     });
@@ -103,6 +117,12 @@ function showProject() {
             return;
         }
         let saved = loadData();
+        // Do not attach old feedback to a project that has since been replaced
+        if (saved.projects[email]?.version !== data.project.version) {
+            showProject();
+            showMessage(message, "The student created a new project. Check it and write again.");
+            return;
+        }
         addComment(saved, email, "", text);
         saveData(saved);
         box.value = "";

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisor Review | GPGuide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-role="student">
+    <!-- Same menu on every page, so users do not get lost -->
+    <div class="sidebar">
+        <h2>GPGuide</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="my-project.html">Create New Project</a>
+            <a href="skills-recommendations.html">Skills Recommendations</a>
+            <a href="required-evidence.html">Required Project Evidence</a>
+            <a href="progress-tracking.html">Progress Tracking</a>
+            <a href="supervisor-review.html" class="active">Supervisor Review</a>
+        </nav>
+        <!-- Lets the student leave their account -->
+        <button type="button" class="logout-btn" id="logoutButton">Log out</button>
+    </div>
+
+    <!-- Main content of this page -->
+    <main class="main">
+        <header>
+            <h1>Supervisor Review</h1>
+        </header>
+        <!-- Feedback about the whole project -->
+        <section class="box" id="projectFeedback"><h3>Project feedback</h3></section>
+        <!-- Status and comments for each item; no uploading on this page -->
+        <div id="requirementList"></div>
+    </main>
+
+    <!-- Rules load first because script.js uses them -->
+    <script src="recommendations.js"></script>
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

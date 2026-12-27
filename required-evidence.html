@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Required Project Evidence | GPGuide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-role="student">
+    <!-- Same menu on every page, so users do not get lost -->
+    <div class="sidebar">
+        <h2>GPGuide</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="my-project.html">Create New Project</a>
+            <a href="skills-recommendations.html">Skills Recommendations</a>
+            <a href="required-evidence.html" class="active">Required Project Evidence</a>
+            <a href="progress-tracking.html">Progress Tracking</a>
+            <a href="supervisor-review.html">Supervisor Review</a>
+        </nav>
+        <!-- Lets the student leave their account -->
+        <button type="button" class="logout-btn" id="logoutButton">Log out</button>
+    </div>
+
+    <!-- Main content of this page -->
+    <main class="main">
+        <header>
+            <h1>Required Project Evidence</h1>
+            <p>Prepare and submit each item for your project.</p>
+        </header>
+        <!-- Says that the list is only a suggestion -->
+        <p class="notice" id="sourceNote"></p>
+        <p>This prototype saves the file name and size only. Allowed: PDF, DOCX, PPTX, PNG, JPG, ZIP (10 MB).</p>
+        <p class="message" id="message" role="status"></p>
+        <!-- One card for each evidence item -->
+        <div id="requirementList" data-upload="yes"></div>
+        <a class="button" href="progress-tracking.html">View Progress</a>
+    </main>
+
+    <!-- Rules load first because script.js uses them -->
+    <script src="recommendations.js"></script>
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
